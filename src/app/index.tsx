@@ -12,7 +12,10 @@ export default function Index() {
       <Image source={splashbg} style={StyleSheet.absoluteFill} resizeMode="cover" />
       <CueLogo
         width={120}
-        // onFinish={() => router.replace("/(onboarding)/welcome")}
+        onFinish={() => {
+          console.log("logo done");
+          router.replace("/onboarding/welcome");
+        }}
       />
     </View>
   );
