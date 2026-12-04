@@ -1,56 +1,182 @@
-# Welcome to your Expo app 👋
+<div align="center">
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+# Cue
 
-## Get started
+**Never miss a deadline buried in a WhatsApp group again.**
 
-1. Install dependencies
+An Android app that reads your course group chats, pulls out the deadlines, announcements and venue changes that matter, and keeps your semester organised.
 
-   ```bash
-   npm install
-   ```
+`React Native` · `Expo Router` · `TypeScript` · `SQLite` · `Gemini`
 
-2. Start the app
+</div>
 
-   ```bash
-   npx expo start
-   ```
+> **Status:** 🚧 In active development. The UI is being built first against hardcoded data. The WhatsApp listener, database and AI layer come next.
 
-In the output, you'll find options to open the app in a
+---
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+## The problem
 
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+Course WhatsApp groups are where the important stuff happens: assignment deadlines, test dates, "class has moved to LT2", lecturer announcements. They're also noisy, with hundreds of messages a day. The one message you needed is always buried under 200 others.
 
-## Get a fresh project
+## What Cue does
 
-When you're ready, run:
+### 1. Chat filter
 
-```bash
-npm run reset-project
+- Listens to WhatsApp notifications from the groups you choose
+- Extracts **deadlines**, **announcements** and **venue changes**
+- Shows them in one clean feed instead of a wall of chat
+- Sends uncertain messages to a **Needs review** list so nothing is silently dropped
+
+### 2. Study buddy
+
+- **Timetable** with reminders before each class
+- **Venue-change detection**: when a group says a class has moved, Cue offers to update your timetable
+- **GPA / CGPA planner**: log semesters and courses, see your GPA, and work out what you need to hit a target CGPA
+
+## How the filtering works
+
+Messages go through layers, cheapest first:
+
+```
+WhatsApp notification
+        │
+        ▼
+  Regex / keyword rules ──── clear match ───► save as item
+        │
+     uncertain
+        │
+        ▼
+   Gemini (AI fallback) ───► save item  or  discard
+        │
+   low confidence
+        ▼
+   "Needs review"
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+Most messages are handled on-device by the rules. The AI is only used when the rules can't decide.
 
-### Other setup steps
+## Privacy
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+Cue needs notification access to read group messages, so this matters:
 
-## Learn more
+- Only the groups **you** pick are watched
+- Data is stored locally on your device (SQLite)
+- Only messages the rules can't classify are sent to Gemini
+- Cloud backup is optional
 
-To learn more about developing your project with Expo, look at the following resources:
+> Update this section to match exactly what the final build does before you publish.
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+## Tech stack
 
-## Join the community
+| Area | Choice |
+| --- | --- |
+| Framework | React Native with Expo |
+| Routing | Expo Router (file-based) |
+| Language | TypeScript (strict) |
+| State | Zustand |
+| Local storage | SQLite (`expo-sqlite`), AsyncStorage for small flags |
+| Forms | React Hook Form + Zod |
+| Dates | date-fns |
+| AI fallback | Google Gemini |
+| Font | Poppins |
 
-Join our community of developers creating universal apps.
+## Project structure
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+```
+cue/
+├── app/                      # Expo Router: every file here is a route
+│   ├── _layout.tsx           # Root layout: fonts, splash, onboarding redirect
+│   ├── index.tsx             # Animated logo splash
+│   ├── (onboarding)/         # Welcome, permission, pick groups
+│   ├── (tabs)/               # Home, Timetable, GPA, Groups, Settings
+│   ├── item/[id].tsx         # Item detail
+│   └── review.tsx            # Needs-review list
+├── src/
+│   ├── components/           # Shared UI pieces (CueLogo, cards, ...)
+│   ├── data/                 # Repos (feedRepo, ...): the only place that touches storage
+│   ├── mock/                 # Hardcoded data for the frontend-first phase
+│   ├── store/                # Zustand stores
+│   └── types/                # Shared types: FeedItem, ClassEntry, Semester
+└── assets/
+```
+
+### The data layer
+
+Screens never import mock data directly. They call repos:
+
+```ts
+const items = await feedRepo.getAll();
+```
+
+Right now a repo returns hardcoded data. When SQLite is ready, only the repo files change and every screen keeps working.
+
+## Getting started
+
+### Prerequisites
+
+- Node.js 18+
+- An Android phone or emulator
+- [Expo Go](https://expo.dev/go) for the frontend phase
+
+### Run it
+
+```bash
+git clone https://github.com/<your-username>/cue.git
+cd cue
+npm install
+npx expo start
+```
+
+Scan the QR code with Expo Go, or press `a` to open an Android emulator.
+
+### Dev builds
+
+Reading WhatsApp notifications and using SQLite need native code, which Expo Go can't run. When you reach those parts you'll need a development build:
+
+```bash
+npx expo prebuild
+npx expo run:android
+```
+
+or use EAS:
+
+```bash
+eas build --profile development --platform android
+```
+
+### Environment variables
+
+Create a `.env` file (never commit it):
+
+```
+EXPO_PUBLIC_API_URL=
+GEMINI_API_KEY=
+```
+
+> Don't ship a Gemini key inside the app. Call Gemini through your own backend and keep the key on the server.
+
+## Roadmap
+
+- [x] Project setup, TypeScript, Expo Router
+- [x] Animated logo
+- [ ] All screens built with hardcoded data
+- [ ] Onboarding and permission flow
+- [ ] Home feed with filters (All / Deadlines / Announcements / Venue changes)
+- [ ] Timetable and class reminders
+- [ ] GPA / CGPA planner with target mode
+- [ ] Groups and filter settings
+- [ ] Local database (SQLite)
+- [ ] WhatsApp notification listener
+- [ ] Regex extraction layer
+- [ ] Gemini fallback for uncertain messages
+- [ ] Needs-review flow
+- [ ] Venue-change detection and timetable update
+- [ ] Cloud backup and restore
+- [ ] Release build
+
+
+Run the formatter before you commit so PRs don't fill up with fake diffs.
+
+<div align="center">
+Built at the University of Lagos, for students who are tired of scrolling.
+</div>"# cue" 
