@@ -1,3 +1,4 @@
+import GoogleButton from "@/components/Googlebutton";
 import { useRouter } from "expo-router";
 import { ArrowLeft, ArrowRight } from "lucide-react-native";
 import { useState } from "react";
@@ -91,6 +92,9 @@ export default function Register() {
           </View>
           <View>
             <OrDivider />
+          </View>
+          <View>
+            <GoogleButton onPress={() => console.log("Google login pressed")} />
           </View>
         </View>
       </View>
