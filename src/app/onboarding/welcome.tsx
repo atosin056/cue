@@ -52,6 +52,7 @@ export default function Welcome() {
             }}
           >
             <Pressable
+              onPress={() => router.push("/onboarding/register")}
               style={{ width: "65%", borderRadius: 100, backgroundColor: "#D9D9D9" }}
             >
               <Text
