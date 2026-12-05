@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Pressable, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import Inputfield from "../../components/Inputfield";
+import OrDivider from "../../components/OrDivider";
 
 export default function Register() {
   const router = useRouter();
@@ -87,6 +88,9 @@ export default function Register() {
               </Text>
               <ArrowRight size={16} color="#000" />
             </Pressable>
+          </View>
+          <View>
+            <OrDivider />
           </View>
         </View>
       </View>
