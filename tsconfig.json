@@ -9,7 +9,9 @@
       "@/assets/*": [
         "./assets/*"
       ]
-    }
+    },
+    "jsx": "react-native",
+    "noEmit": true,
   },
   "include": [
     "**/*.ts",
