@@ -13,8 +13,7 @@ export default function OtpScreen() {
 			</Pressable>
             <View style={styles.secondText}>
                 <Text style={styles.TopText}>Verify the Email</Text>
-                <Text style={styles.BottomText}>Please enter the 4 digit code we</Text>
-                <Text style={styles.BottomerText}>sent to your email</Text>
+                <Text style={styles.BottomText}>Please enter the 4 digit code we sent to your email</Text>
             </View>
             <OtpInputs />
         </View>
@@ -26,6 +25,8 @@ const styles = StyleSheet.create({
         backgroundColor: "#000",
         flex: 1,
         paddingVertical: 60,
+        paddingHorizontal: 20,
+
     },
     secondText: {
         justifyContent: "center",
@@ -41,18 +42,11 @@ const styles = StyleSheet.create({
         color: "#fff",
         fontSize: 16,
         fontFamily: "Poppins_400Regular",
-        marginTop: 30,
-        maxWidth: 280,
-    },
-    BottomerText: {
-        color: "#fff",
-        fontSize: 16,
-        fontFamily: "Poppins_400Regular",
-        marginBottom: 20,
-        maxWidth: 280,
+        marginVertical: 20,
+        maxWidth: 300,
+        textAlign: "center",
     },
     ArrowLeft: {
         marginTop: 25,
-        marginLeft: 10
     }
 });
