@@ -20,7 +20,7 @@ export default function OtpScreen() {
     // OTP verification Logic
     setTimeout(() => {
       setModalVisible(false);
-      router.replace("/onboarding/register");
+      router.replace("/onboarding/createprofile");
     }, 2000);
   };
 
