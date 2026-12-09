@@ -1,65 +1,75 @@
 import { useRef, useState } from "react";
 import { StyleSheet, TextInput, View } from "react-native";
 
-function OtpInputs() {
-    const [otp, setOtp] = useState(["", "", "", ""]);
+type Props = {
+  length?: number;
+  onComplete?: (code: string) => void;
+};
 
-    const inputs = useRef<Array<React.ComponentRef<TextInput> | null>>([]);
+function OtpInputs({ length = 4, onComplete }: Props) {
+  const [otp, setOtp] = useState<string[]>(Array(length).fill(""));
+  const inputs = useRef<Array<TextInput | null>>([]);
 
-    function handleChange(text: string, index: number) {
-        if (!/^\d?$/.test(text)) return;
+  function handleChange(text: string, index: number) {
+    if (!/^\d?$/.test(text)) return;
 
-        const newOtp = [...otp];
-        newOtp[index] = text;
+    const newOtp = [...otp];
+    newOtp[index] = text;
+    setOtp(newOtp);
 
-        setOtp(newOtp);
-
-        if (text && index < 3) {
-            inputs.current[index + 1]?.focus();
-        } else {
-            inputs.current[index]?.blur();
-        }
+    if (text) {
+      if (index < length - 1) {
+        inputs.current[index + 1]?.focus();
+      } else {
+        inputs.current[index]?.blur();
+      }
     }
 
-    return (
-        <View style={styles.otpContainer}>
-            {otp.map((digit, index) => (
-                <TextInput
-                    key={index}
-                    ref={(ref) => {
-                        inputs.current[index] = ref;
-                    }}
-                    autoFocus={index === 0}
-                    value={digit}
-                    onChangeText={(text) => handleChange(text, index)}
-                    keyboardType="number-pad"
-                    maxLength={1}
-                    style={styles.otpInput}
-                    onKeyPress={({ nativeEvent }) => {
-                        if (
-                            nativeEvent.key === "Backspace" &&
-                            !otp[index] &&
-                            index > 0
-                        ) {
-                            inputs.current[index - 1]?.focus();
-                        }
-                    }}
-                />
-            ))}
-        </View>
-                
-    )
+    if (newOtp.every((d) => d !== "")) {
+      onComplete?.(newOtp.join(""));
+    }
+  }
+
+  function handleKeyPress(key: string, index: number) {
+    if (key === "Backspace" && !otp[index] && index > 0) {
+      const newOtp = [...otp];
+      newOtp[index - 1] = "";
+      setOtp(newOtp);
+      inputs.current[index - 1]?.focus();
+    }
+  }
+
+  return (
+    <View style={styles.otpContainer}>
+      {otp.map((digit, index) => (
+        <TextInput
+          key={index}
+          ref={(ref) => {
+            inputs.current[index] = ref;
+          }}
+          autoFocus={index === 0}
+          value={digit}
+          onChangeText={(text) => handleChange(text, index)}
+          onKeyPress={({ nativeEvent }) => handleKeyPress(nativeEvent.key, index)}
+          keyboardType="number-pad"
+          maxLength={1}
+          textContentType="oneTimeCode"
+          autoComplete="sms-otp"
+          style={styles.otpInput}
+        />
+      ))}
+    </View>
+  );
 }
 
 export default OtpInputs;
 
 const styles = StyleSheet.create({
-    otpContainer: {
+  otpContainer: {
     flexDirection: "row",
     justifyContent: "center",
     gap: 12,
   },
-
   otpInput: {
     width: 55,
     height: 55,
@@ -70,5 +80,4 @@ const styles = StyleSheet.create({
     fontSize: 22,
     color: "#fff",
   },
-})
-
+});
