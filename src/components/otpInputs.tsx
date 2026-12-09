@@ -71,13 +71,13 @@ const styles = StyleSheet.create({
     gap: 12,
   },
   otpInput: {
-    width: 55,
-    height: 55,
+    width: 54,
+    height: 54,
     borderWidth: 1,
     borderColor: "gray",
     borderRadius: 10,
     textAlign: "center",
-    fontSize: 22,
+    fontSize: 16,
     color: "#fff",
   },
 });

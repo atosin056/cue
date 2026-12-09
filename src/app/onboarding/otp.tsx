@@ -22,7 +22,9 @@ export default function OtpScreen() {
           Please enter the 4 digit code we sent to your email
         </Text>
       </View>
-      <OtpInputs length={4} onComplete={(code) => verifyOtp(code)} />
+      <View style={{ marginTop: 25 }}>
+        <OtpInputs length={4} onComplete={(code) => verifyOtp(code)} />
+      </View>
     </View>
   );
 }
@@ -37,6 +39,7 @@ const styles = StyleSheet.create({
   secondText: {
     justifyContent: "center",
     alignItems: "center",
+    gap: 20,
   },
   TopText: {
     color: "#fff",
@@ -45,10 +48,9 @@ const styles = StyleSheet.create({
     marginTop: 30,
   },
   BottomText: {
-    color: "#fff",
-    fontSize: 16,
+    color: "grey",
+    fontSize: 14,
     fontFamily: "Poppins_400Regular",
-    marginVertical: 20,
     maxWidth: 300,
     textAlign: "center",
   },
