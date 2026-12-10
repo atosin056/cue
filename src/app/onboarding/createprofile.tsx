@@ -40,9 +40,9 @@ export default function CreateProfile() {
         <Text
           style={{
             color: "grey",
-            fontSize: 15,
+            fontSize: 14,
+            lineHeight: 28,
             fontFamily: "Poppins_400Regular",
-            lineHeight: 25,
           }}
         >
           Limitless learning, powered by innovation and designed for you.
