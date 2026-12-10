@@ -18,6 +18,7 @@ export default function CreateProfile() {
     if (!canContinue) return;
     console.log(firstname, lastname, level);
     // validate, then call your backend / navigate to the next screen
+    router.push("/onboarding/uploadDocs");
   };
 
   return (
