@@ -1,18 +1,27 @@
+import { useRouter } from "expo-router";
 import { useState } from "react";
 import { StyleSheet, Text, View } from "react-native";
 import {
-    Course,
-    CourseInputs,
-    CourseInputsTwo,
-    DEFAULT_COURSES,
-    Timetables,
+  Course,
+  CourseInputs,
+  CourseInputsTwo,
+  DEFAULT_COURSES,
+  Timetables,
 } from "../../components/courseInputs";
 
 export default function UploadDocs() {
+  const router = useRouter();
   const [toNext, setToNext] = useState(true);
   const [courseCodes, setCourseCodes] = useState<number[]>([1]);
   const [courses, setCourses] = useState<Course[]>(DEFAULT_COURSES);
   const [timetables, setTimetables] = useState<Timetables>({ classes: null, exam: null });
+
+  const handleNext = (chosen: Course[]) => {
+    router.push({
+      pathname: "onboarding/whatsapp", // your target screen
+      params: { courses: JSON.stringify(chosen) },
+    });
+  };
 
   return (
     <View style={styles.container}>
@@ -31,7 +40,7 @@ export default function UploadDocs() {
           <CourseInputsTwo
             courses={courses}
             setCourses={setCourses}
-            onNext={(chosen) => console.log(chosen)} // [{ code: "MTH 101", units: 3, ... }]
+            onNext={handleNext} // [{ code: "MTH 101", units: 3, ... }]
           />
         )}
       </View>
