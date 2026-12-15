@@ -76,7 +76,7 @@ export default function Whatsapp() {
                 height: 40,
                 gap: 3,
               }}
-              onPress={() => router.push("/onboarding/otp")}
+              onPress={() => router.push("/onboarding/pairing")}
             >
               <Text
                 style={{ fontSize: 12, color: "#000", fontFamily: "Poppins_400Regular" }}
