@@ -38,7 +38,7 @@ export default function Pairing() {
                 lineHeight: 25,
               }}
             >
-              Limitless learning, powered by innovation and designed for your country.
+              Enter Pairing code into your whatsapp.
             </Text>
           </View>
           <View>
@@ -71,7 +71,7 @@ export default function Pairing() {
               ))}
             </View>
           </View>
-          <View>
+          <View style={{ marginTop: 20 }}>
             <Pressable
               style={{
                 flexDirection: "row",
@@ -82,7 +82,7 @@ export default function Pairing() {
                 height: 40,
                 gap: 3,
               }}
-              onPress={() => router.push("/onboarding/otp")}
+              onPress={() => router.push("/onboarding/monitor")}
             >
               <Text
                 style={{ fontSize: 12, color: "#000", fontFamily: "Poppins_400Regular" }}
