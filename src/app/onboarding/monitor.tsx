@@ -62,7 +62,7 @@ export default function Monitor() {
               height: 40,
               gap: 3,
             }}
-            onPress={() => router.push("/onboarding/otp")}
+            onPress={() => router.push("/onboarding/setgoal")}
           >
             <Text
               style={{ fontSize: 12, color: "#000", fontFamily: "Poppins_400Regular" }}
