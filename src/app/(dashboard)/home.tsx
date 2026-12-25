@@ -1,4 +1,6 @@
+import ClassesChart from "@/components/ClassesChart";
 import FilterBar from "@/components/FilterBar";
+import { sampleTimetable } from "@/components/sampleTimetable";
 import { Bell, Search } from "lucide-react-native";
 import { useState } from "react";
 import { Text, View } from "react-native";
@@ -84,6 +86,9 @@ export default function Home() {
           filters={filters}
           onRemove={(id) => setFilters((f) => f.filter((x) => x.id !== id))}
         />
+      </View>
+      <View style={{ marginTop: 20 }}>
+        <ClassesChart sessions={sampleTimetable.sessions} />
       </View>
     </SafeAreaView>
   );

@@ -119,9 +119,7 @@ const COLORS = {
 const SIZE = 34;
 
 const styles = StyleSheet.create({
-  container: {
-    backgroundColor: COLORS.background,
-  },
+  container: {},
   content: {
     alignItems: "center",
     paddingHorizontal: 10,
