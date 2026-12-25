@@ -7,7 +7,10 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import Inputfield from "../../components/Inputfield";
 import { useOnboarding } from "../../context/OnboardingContext";
 
+import { useRouter } from "expo-router";
+
 export default function Monitor() {
+  const router = useRouter();
   const { data, updateData } = useOnboarding();
   const [group, setGroup] = useState(data.monitoringGroup);
 
@@ -15,6 +18,9 @@ export default function Monitor() {
     const completedData = { ...data, monitoringGroup: group };
     updateData({ monitoringGroup: group });
     console.log("Completed onboarding data:", completedData);
+
+    //redirect to Dashboard
+    router.push("/(dashboard)/home");
   };
 
   const courseSummary = data.courses
@@ -66,7 +72,7 @@ export default function Monitor() {
             ]}
           />
         </View>
-        <View style={{ marginTop: 15, gap: 4 }}>
+        {/* <View style={{ marginTop: 15, gap: 4 }}>
           <Text style={{ color: "#777", fontSize: 12 }}>Onboarding data</Text>
           <Text style={{ color: "#FFF", fontSize: 12 }}>
             {data.firstname} {data.lastname} · Level {data.level}
@@ -80,7 +86,7 @@ export default function Monitor() {
           <Text style={{ color: "#FFF", fontSize: 12 }}>
             WhatsApp: {data.whatsappNumber} · GPA goal: {data.gpaGoal}
           </Text>
-        </View>
+        </View> */}
         <View style={{ marginTop: 30 }}>
           <Pressable
             style={{
