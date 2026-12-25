@@ -1,4 +1,3 @@
-import { useRouter } from "expo-router";
 import { useState } from "react";
 
 import { ArrowRight } from "lucide-react-native";
@@ -6,10 +5,23 @@ import { Pressable, Text, View } from "react-native";
 
 import { SafeAreaView } from "react-native-safe-area-context";
 import Inputfield from "../../components/Inputfield";
+import { useOnboarding } from "../../context/OnboardingContext";
 
 export default function Monitor() {
-  const router = useRouter();
-  const [group, setGroup] = useState("");
+  const { data, updateData } = useOnboarding();
+  const [group, setGroup] = useState(data.monitoringGroup);
+
+  const handleFinish = () => {
+    const completedData = { ...data, monitoringGroup: group };
+    updateData({ monitoringGroup: group });
+    console.log("Completed onboarding data:", completedData);
+  };
+
+  const courseSummary = data.courses
+    .filter((course) => course.selected)
+    .map((course) => course.code)
+    .join(", ");
+
   return (
     <SafeAreaView
       style={{
@@ -41,7 +53,10 @@ export default function Monitor() {
         <View>
           <Inputfield
             value={group}
-            onChangeText={setGroup}
+            onChangeText={(value) => {
+              setGroup(value);
+              updateData({ monitoringGroup: value });
+            }}
             placeholder="--Select Group--"
             options={[
               { label: "Whatsapp Group 1", value: "group1" },
@@ -50,6 +65,21 @@ export default function Monitor() {
               { label: "Whatsapp Group 4", value: "group4" },
             ]}
           />
+        </View>
+        <View style={{ marginTop: 15, gap: 4 }}>
+          <Text style={{ color: "#777", fontSize: 12 }}>Onboarding data</Text>
+          <Text style={{ color: "#FFF", fontSize: 12 }}>
+            {data.firstname} {data.lastname} · Level {data.level}
+          </Text>
+          {data.email ? (
+            <Text style={{ color: "#FFF", fontSize: 12 }}>Email: {data.email}</Text>
+          ) : null}
+          {courseSummary ? (
+            <Text style={{ color: "#FFF", fontSize: 12 }}>Courses: {courseSummary}</Text>
+          ) : null}
+          <Text style={{ color: "#FFF", fontSize: 12 }}>
+            WhatsApp: {data.whatsappNumber} · GPA goal: {data.gpaGoal}
+          </Text>
         </View>
         <View style={{ marginTop: 30 }}>
           <Pressable
@@ -62,7 +92,7 @@ export default function Monitor() {
               height: 40,
               gap: 3,
             }}
-            onPress={() => router.push("/onboarding/setgoal")}
+            onPress={handleFinish}
           >
             <Text
               style={{ fontSize: 12, color: "#000", fontFamily: "Poppins_400Regular" }}

@@ -5,13 +5,15 @@ import { ArrowRight } from "lucide-react-native";
 import { Pressable, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import Inputfield from "../../components/Inputfield";
+import { useOnboarding } from "../../context/OnboardingContext";
 
 export default function Whatsapp() {
   const router = useRouter();
-  const [number, setNumber] = useState("");
+  const { data, updateData } = useOnboarding();
+  const [number, setNumber] = useState(data.whatsappNumber);
   const handleContinue = () => {
-    console.log(number);
-    // validate, then call your backend / navigate to the next screen
+    updateData({ whatsappNumber: number });
+    router.push("/onboarding/pairing");
   };
   return (
     <SafeAreaView
@@ -76,7 +78,7 @@ export default function Whatsapp() {
                 height: 40,
                 gap: 3,
               }}
-              onPress={() => router.push("/onboarding/pairing")}
+              onPress={handleContinue}
             >
               <Text
                 style={{ fontSize: 12, color: "#000", fontFamily: "Poppins_400Regular" }}

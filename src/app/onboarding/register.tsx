@@ -6,14 +6,16 @@ import { Pressable, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import Inputfield from "../../components/Inputfield";
 import OrDivider from "../../components/OrDivider";
+import { useOnboarding } from "../../context/OnboardingContext";
 
 export default function Register() {
   const router = useRouter();
-  const [email, setEmail] = useState("");
+  const { data, updateData } = useOnboarding();
+  const [email, setEmail] = useState(data.email);
 
   const handleContinue = () => {
-    console.log(email);
-    // validate, then call your backend / navigate to the next screen
+    updateData({ email });
+    router.push("/onboarding/otp");
   };
   return (
     <SafeAreaView
@@ -33,7 +35,7 @@ export default function Register() {
             <Text
               style={{ color: "#fff", fontSize: 32, fontFamily: "Poppins_600SemiBold" }}
             >
-              Let's get started!
+              Let&apos;s get started!
             </Text>
             <Text
               style={{
@@ -81,7 +83,7 @@ export default function Register() {
                 height: 40,
                 gap: 3,
               }}
-              onPress={() => router.push("/onboarding/otp")}
+              onPress={handleContinue}
             >
               <Text
                 style={{ fontSize: 12, color: "#000", fontFamily: "Poppins_400Regular" }}

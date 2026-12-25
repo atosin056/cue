@@ -1,17 +1,17 @@
 import { useRouter } from "expo-router";
-import { useState } from "react";
 
 import { ArrowRight } from "lucide-react-native";
 import { Pressable, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { useOnboarding } from "../../context/OnboardingContext";
 
 export default function Pairing() {
   const code = "4F3A9GHO";
   const router = useRouter();
-  const [number, setNumber] = useState("");
+  const { updateData } = useOnboarding();
   const handleContinue = () => {
-    console.log(number);
-    // validate, then call your backend / navigate to the next screen
+    updateData({ pairingCode: code });
+    router.push("/onboarding/setgoal");
   };
   return (
     <SafeAreaView
@@ -82,7 +82,7 @@ export default function Pairing() {
                 height: 40,
                 gap: 3,
               }}
-              onPress={() => router.push("/onboarding/monitor")}
+              onPress={handleContinue}
             >
               <Text
                 style={{ fontSize: 12, color: "#000", fontFamily: "Poppins_400Regular" }}

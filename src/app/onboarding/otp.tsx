@@ -4,14 +4,17 @@ import { useState } from "react";
 import { Modal, Pressable, StyleSheet, Text, View } from "react-native";
 import OtpInputs from "../../components/otpInputs";
 import VerifiedBadge from "../../components/VerifiedBadge";
+import { useOnboarding } from "../../context/OnboardingContext";
 
 export default function OtpScreen() {
   const router = useRouter();
+  const { updateData } = useOnboarding();
 
   const [verified, setVerified] = useState(false);
   const [modalVisible, setModalVisible] = useState(false);
 
   const verifyOtp = (code: string) => {
+    updateData({ otpCode: code });
     // Implement your OTP verification logic here
     console.log("Entered OTP code:", code);
     setVerified(true);

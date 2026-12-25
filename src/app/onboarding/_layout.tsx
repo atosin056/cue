@@ -1,13 +1,16 @@
 // src/app/onboarding/_layout.tsx
 import { Stack } from "expo-router";
+import { OnboardingProvider } from "../../context/OnboardingContext";
 
 export default function OnboardingLayout() {
   return (
-    <Stack
-      screenOptions={{
-        headerShown: false,
-        gestureEnabled: false, // stops swiping back out of the flow
-      }}
-    />
+    <OnboardingProvider>
+      <Stack
+        screenOptions={{
+          headerShown: false,
+          gestureEnabled: false,
+        }}
+      />
+    </OnboardingProvider>
   );
 }

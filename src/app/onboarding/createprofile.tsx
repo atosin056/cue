@@ -4,20 +4,21 @@ import { useState } from "react";
 import { Pressable, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import Inputfield from "../../components/Inputfield";
+import { useOnboarding } from "../../context/OnboardingContext";
 
 export default function CreateProfile() {
   const router = useRouter();
+  const { data, updateData } = useOnboarding();
 
-  const [firstname, setFirstName] = useState("");
-  const [lastname, setLastName] = useState("");
-  const [level, setLevel] = useState("");
+  const [firstname, setFirstName] = useState(data.firstname);
+  const [lastname, setLastName] = useState(data.lastname);
+  const [level, setLevel] = useState(data.level);
 
   const canContinue = firstname.trim() && lastname.trim() && level;
 
   const handleContinue = () => {
     if (!canContinue) return;
-    console.log(firstname, lastname, level);
-    // validate, then call your backend / navigate to the next screen
+    updateData({ firstname, lastname, level });
     router.push("/onboarding/uploadDocs");
   };
 

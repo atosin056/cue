@@ -1,9 +1,20 @@
 import { useRouter } from "expo-router";
 import { ArrowLeft, ArrowRight } from "lucide-react-native";
+import { useState } from "react";
 import { Pressable, Text, TextInput, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { useOnboarding } from "../../context/OnboardingContext";
+
 export default function SetGoal() {
   const router = useRouter();
+  const { data, updateData } = useOnboarding();
+  const [goal, setGoal] = useState(data.gpaGoal);
+
+  const handleContinue = () => {
+    updateData({ gpaGoal: goal });
+    router.push("/onboarding/monitor");
+  };
+
   return (
     <SafeAreaView
       style={{
@@ -31,7 +42,7 @@ export default function SetGoal() {
             <Text
               style={{ color: "grey", fontFamily: "Poppins_400Regular", lineHeight: 23 }}
             >
-              Pick a target for this semester and we'll help you get there.
+              Pick a target for this semester and we&apos;ll help you get there.
             </Text>
           </View>
           <View
@@ -46,6 +57,8 @@ export default function SetGoal() {
               placeholderTextColor="grey"
               keyboardType="numeric"
               placeholder="5.0"
+              value={goal}
+              onChangeText={setGoal}
             />
           </View>
           <View style={{ marginTop: 20 }}>
@@ -59,7 +72,7 @@ export default function SetGoal() {
                 height: 40,
                 gap: 3,
               }}
-              onPress={() => router.push("/onboarding/monitor")}
+              onPress={handleContinue}
             >
               <Text
                 style={{ fontSize: 12, color: "#000", fontFamily: "Poppins_400Regular" }}

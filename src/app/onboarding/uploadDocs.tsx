@@ -8,19 +8,20 @@ import {
   DEFAULT_COURSES,
   Timetables,
 } from "../../components/courseInputs";
+import { useOnboarding } from "../../context/OnboardingContext";
 
 export default function UploadDocs() {
   const router = useRouter();
+  const { data, updateData } = useOnboarding();
   const [toNext, setToNext] = useState(true);
-  const [courseCodes, setCourseCodes] = useState<number[]>([1]);
-  const [courses, setCourses] = useState<Course[]>(DEFAULT_COURSES);
-  const [timetables, setTimetables] = useState<Timetables>({ classes: null, exam: null });
+  const [courses, setCourses] = useState<Course[]>(
+    data.courses.length ? data.courses : DEFAULT_COURSES,
+  );
+  const [timetables, setTimetables] = useState<Timetables>(data.timetables);
 
   const handleNext = (chosen: Course[]) => {
-    router.push({
-      pathname: "onboarding/whatsapp", // your target screen
-      params: { courses: JSON.stringify(chosen) },
-    });
+    updateData({ timetables, courses: chosen });
+    router.push("/onboarding/whatsapp");
   };
 
   return (
@@ -33,7 +34,12 @@ export default function UploadDocs() {
         {toNext ? (
           <CourseInputs
             timetables={timetables}
-            setTimetables={setTimetables}
+            setTimetables={(next) => {
+              setTimetables(next);
+              updateData({
+                timetables: typeof next === "function" ? next(timetables) : next,
+              });
+            }}
             setToNext={setToNext}
           />
         ) : (
