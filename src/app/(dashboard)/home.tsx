@@ -1,5 +1,6 @@
 import ClassesChart from "@/components/ClassesChart";
 import FilterBar from "@/components/FilterBar";
+import GpaRing from "@/components/GpaRing";
 import { sampleTimetable } from "@/components/sampleTimetable";
 import { Bell, Search } from "lucide-react-native";
 import { useState } from "react";
@@ -89,6 +90,11 @@ export default function Home() {
       </View>
       <View style={{ marginTop: 20 }}>
         <ClassesChart sessions={sampleTimetable.sessions} />
+      </View>
+      <View style={{ marginTop: 30 }}>
+        <View>
+          <GpaRing gpa={4.65} previousGpa={4.85} level={100} semester={2} />
+        </View>
       </View>
     </SafeAreaView>
   );
