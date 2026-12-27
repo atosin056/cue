@@ -2,6 +2,7 @@ import ClassesChart from "@/components/ClassesChart";
 import FilterBar from "@/components/FilterBar";
 import GpaRing from "@/components/GpaRing";
 import { sampleTimetable } from "@/components/sampleTimetable";
+import TargetStatus from "@/components/TargetStatus";
 import { Bell, Search } from "lucide-react-native";
 import { useState } from "react";
 import { Text, View } from "react-native";
@@ -16,7 +17,7 @@ export default function Home() {
 
   const [selected, setSelected] = useState<string>();
   return (
-    <SafeAreaView style={{ flex: 1, paddingHorizontal: 17, paddingVertical: 60 }}>
+    <SafeAreaView style={{ flex: 1, paddingHorizontal: 17, paddingVertical: 40 }}>
       <View style={{ flexDirection: "row", justifyContent: "space-between" }}>
         <View>
           <View style={{ flexDirection: "row", gap: 8 }}>
@@ -92,8 +93,14 @@ export default function Home() {
         <ClassesChart sessions={sampleTimetable.sessions} />
       </View>
       <View style={{ marginTop: 30 }}>
-        <View>
+        <View style={{ flexDirection: "row" }}>
           <GpaRing gpa={4.65} previousGpa={4.85} level={100} semester={2} />
+
+          <TargetStatus
+            gpa={4.75}
+            target={4.9}
+            style={{ marginTop: 40, paddingLeft: 20 }}
+          />
         </View>
       </View>
     </SafeAreaView>
