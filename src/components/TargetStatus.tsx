@@ -1,4 +1,6 @@
-import { StyleProp, StyleSheet, Text, View } from "react-native";
+import { Href, useRouter } from "expo-router";
+import { Plus } from "lucide-react-native";
+import { Pressable, StyleProp, StyleSheet, Text, View, ViewStyle } from "react-native";
 import Svg, { Path } from "react-native-svg";
 
 type Props = {
@@ -7,6 +9,8 @@ type Props = {
   closeWithin?: number; // how near counts as "on the verge"
   style?: StyleProp<ViewStyle>;
 };
+
+const ADD_ROUTE: Href | null = null; // set your route here
 
 const STATES = {
   reached: {
@@ -50,10 +54,11 @@ function getState(
 }
 
 export default function TargetStatus({ gpa, target, closeWithin = 0.25, style }: Props) {
+  const router = useRouter();
   const { color, icon, text } = getState(gpa, target, closeWithin);
 
   return (
-    <View style={[styles.wrapper, style]} accessible accessibilityLabel={text}>
+    <View style={[styles.wrapper, style]}>
       <View style={styles.badge}>
         <Svg width={24} height={24} viewBox="0 0 24 24">
           <Path
@@ -67,6 +72,14 @@ export default function TargetStatus({ gpa, target, closeWithin = 0.25, style }:
         </Svg>
       </View>
       <Text style={styles.text}>{text}</Text>
+      <Pressable
+        style={styles.addButton}
+        onPress={() => ADD_ROUTE && router.push(ADD_ROUTE)}
+        accessibilityRole="button"
+        accessibilityLabel="Add"
+      >
+        <Plus size={24} color="#000" />
+      </Pressable>
     </View>
   );
 }
@@ -85,5 +98,13 @@ const styles = StyleSheet.create({
     color: "#7C7C7C",
     fontSize: 13,
     fontFamily: "InstrumentSans_400Regular",
+  },
+  addButton: {
+    width: 48,
+    height: 48,
+    borderRadius: 24,
+    backgroundColor: "#FFF",
+    alignItems: "center",
+    justifyContent: "center",
   },
 });
