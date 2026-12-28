@@ -1,0 +1,116 @@
+1. MYSQL SCHEMA
+---------------
+-- Assumes an existing users table. Match user_id's type to users.id.
+
+CREATE TABLE timetables (
+  id         BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  user_id    BIGINT UNSIGNED NOT NULL,
+  semester   VARCHAR(30) NOT NULL,          -- e.g. '2026/2027-1'
+  starts_on  DATE NOT NULL,
+  ends_on    DATE NOT NULL,
+  UNIQUE KEY (user_id, semester),
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+  CHECK (ends_on >= starts_on)
+);
+
+CREATE TABLE courses (
+  id           BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  timetable_id BIGINT UNSIGNED NOT NULL,
+  code         VARCHAR(12) NOT NULL,        -- 'GST 101'
+  title        VARCHAR(150) NULL,
+  type         ENUM('compulsory','elective') NOT NULL DEFAULT 'compulsory',
+  UNIQUE KEY (timetable_id, code),
+  FOREIGN KEY (timetable_id) REFERENCES timetables(id) ON DELETE CASCADE
+);
+
+CREATE TABLE class_sessions (
+  id          BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  course_id   BIGINT UNSIGNED NOT NULL,
+  day_of_week TINYINT UNSIGNED NOT NULL,    -- 0 = Monday ... 6 = Sunday
+  start_time  TIME NOT NULL,
+  end_time    TIME NOT NULL,
+  venue       VARCHAR(100) NULL,
+  UNIQUE KEY (course_id, day_of_week, start_time),
+  FOREIGN KEY (course_id) REFERENCES courses(id) ON DELETE CASCADE,
+  CHECK (day_of_week <= 6),
+  CHECK (end_time > start_time)
+);
+
+
+2. TYPESCRIPT TYPES (same field names as the tables)
+----------------------------------------------------
+export type CourseType = "compulsory" | "elective";
+
+export type ClassSession = {
+  id: number;
+  course_id: number;
+  day_of_week: number;   // 0 = Monday
+  start_time: string;    // "08:00:00"
+  end_time: string;
+  venue: string | null;
+};
+
+export type Course = {
+  id: number;
+  timetable_id: number;
+  code: string;
+  title: string | null;
+  type: CourseType;
+  sessions: ClassSession[];   // nested by the API
+};
+
+export type Timetable = {
+  id: number;
+  user_id: number;
+  semester: string;
+  starts_on: string;     // "YYYY-MM-DD"
+  ends_on: string;
+  courses: Course[];     // nested by the API
+};
+
+
+3. WHAT THE AI ENGINE RETURNS (no ids; the server adds them)
+------------------------------------------------------------
+{
+  "semester": "2026/2027-1",
+  "starts_on": "2026-11-02",
+  "ends_on": "2027-02-26",
+  "courses": [
+    {
+      "code": "GST 101",
+      "title": "Use of English",
+      "type": "compulsory",
+      "sessions": [
+        { "day_of_week": 0, "start_time": "08:00", "end_time": "10:00", "venue": "LT 1" }
+      ]
+    }
+  ]
+}
+
+
+4. TIMETABLE -> ClassCalendar "days" PROP
+-----------------------------------------
+import type { CourseDay } from "./ClassCalendar";
+
+export function toCalendarDays(t: Timetable): Record<string, CourseDay> {
+  const days: Record<string, CourseDay> = {};
+  const pad = (n: number) => String(n).padStart(2, "0");
+  const date = new Date(`${t.starts_on}T00:00:00`);
+  const end = new Date(`${t.ends_on}T00:00:00`);
+
+  for (; date <= end; date.setDate(date.getDate() + 1)) {
+    const weekday = (date.getDay() + 6) % 7;
+    const today = t.courses.filter((c) =>
+      c.sessions.some((s) => s.day_of_week === weekday)
+    );
+    if (!today.length) continue;
+
+    const key = `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+    days[key] = {
+      // a day with any compulsory course shows as compulsory
+      type: today.some((c) => c.type === "compulsory") ? "compulsory" : "elective",
+      courses: today.map((c) => c.code),
+    };
+  }
+  return days;
+}
