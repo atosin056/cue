@@ -4,12 +4,14 @@ import FilterBar from "@/components/FilterBar";
 import GpaRing from "@/components/GpaRing";
 import { sampleTimetable } from "@/components/sampleTimetable";
 import TargetStatus from "@/components/TargetStatus";
+import { useRouter } from "expo-router";
 import { Bell, Search } from "lucide-react-native";
 import { useState } from "react";
 import { ScrollView, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function Home() {
+  const router = useRouter();
   const [filters, setFilters] = useState([
     { id: "this-week", label: "This Week", removable: false }, // no X
     { id: "last-week", label: "Last Week" }, // has X
@@ -103,7 +105,10 @@ export default function Home() {
           />
         </View>
         <View style={{ marginTop: 20 }}>
-          <ClassesChart sessions={sampleTimetable.sessions} />
+          <ClassesChart
+            sessions={sampleTimetable.sessions}
+            onExpand={() => router.push("/(dashboard)/calendar")}
+          />
         </View>
         <View style={{ marginTop: 20 }}>
           <View style={{ flexDirection: "row" }}>

@@ -39,6 +39,11 @@ export default function RootLayout() {
   return (
     <Stack
       screenOptions={{ headerShown: false, contentStyle: { backgroundColor: "#0D0D0D" } }}
-    />
+    >
+      <Stack.Screen
+        name="(dashboard)/calendar"
+        options={{ animation: "slide_from_bottom" }}
+      />
+    </Stack>
   );
 }
