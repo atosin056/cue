@@ -1,5 +1,6 @@
 import type { Notification } from "@/components/NotificationList";
 import NotificationList from "@/components/NotificationList";
+import { useRouter } from "expo-router";
 import { ArrowLeft } from "lucide-react-native";
 import { useState } from "react";
 import { Pressable, ScrollView, Text, View } from "react-native";
@@ -44,6 +45,7 @@ const sampleData: Notification[] = [
 ];
 
 export default function Notifications() {
+  const router = useRouter();
   const [data, setData] = useState<Notification[]>(sampleData);
   const hasUnread = data.some((n) => n.unread);
 
@@ -61,7 +63,9 @@ export default function Notifications() {
             justifyContent: "space-between",
           }}
         >
-          <ArrowLeft size={24} color="#FFF" />
+          <Pressable onPress={() => router.back()}>
+            <ArrowLeft size={24} color="#FFF" />
+          </Pressable>
           <Pressable
             onPress={markAllRead}
             disabled={!hasUnread}
