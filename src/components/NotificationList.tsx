@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { Pressable, StyleSheet, Text, View } from "react-native";
 
 export type Notification = {
   id: string;
@@ -88,7 +88,7 @@ export default function NotificationList({ notifications, onPressItem }: Props) 
   ] as const;
 
   return (
-    <ScrollView style={s.screen} contentContainerStyle={s.content}>
+    <View style={s.content}>
       <View style={s.tabs}>
         {tabs.map((t) => {
           const active = filter === t.key;
@@ -136,7 +136,7 @@ export default function NotificationList({ notifications, onPressItem }: Props) 
           </View>
         );
       })}
-    </ScrollView>
+    </View>
   );
 }
 
@@ -144,7 +144,6 @@ const regular = "Poppins_400Regular";
 const semi = "Poppins_600SemiBold";
 
 const s = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: "#0D0D0D" },
   content: { gap: 24 },
   flex: { flex: 1 },
   dark: { color: "#0D0D0D" },
