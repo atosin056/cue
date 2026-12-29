@@ -68,6 +68,7 @@ export default function Calendar() {
                 height: 40,
                 borderRadius: 200,
               }}
+              onPress={() => router.back()}
             >
               <ChevronLeft size={20} color="#fff" />
             </Pressable>

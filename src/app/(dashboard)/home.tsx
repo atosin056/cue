@@ -66,7 +66,7 @@ export default function Home() {
               height: 40,
               borderRadius: 200,
             }}
-            onPress={() => router.push("/(dashboard)/notifications")}
+            onPress={() => router.push("/notifications")}
           >
             <Bell size={20} color="#fff" />
           </Pressable>
