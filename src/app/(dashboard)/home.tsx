@@ -7,7 +7,7 @@ import TargetStatus from "@/components/TargetStatus";
 import { useRouter } from "expo-router";
 import { Bell, Search } from "lucide-react-native";
 import { useState } from "react";
-import { ScrollView, Text, View } from "react-native";
+import { Pressable, ScrollView, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function Home() {
@@ -58,7 +58,7 @@ export default function Home() {
               </View>
             </View>
           </View>
-          <View
+          <Pressable
             style={{
               backgroundColor: "#3D3D3D",
               justifyContent: "center",
@@ -66,9 +66,10 @@ export default function Home() {
               height: 40,
               borderRadius: 200,
             }}
+            onPress={() => router.push("/(dashboard)/notifications")}
           >
             <Bell size={20} color="#fff" />
-          </View>
+          </Pressable>
         </View>
         <View
           style={{ marginTop: 30, flexDirection: "row", justifyContent: "space-between" }}
