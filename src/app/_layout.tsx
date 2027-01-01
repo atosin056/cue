@@ -1,4 +1,5 @@
 // app/_layout.tsx
+import { OnboardingProvider } from "@/context/OnboardingContext";
 import {
   InstrumentSans_400Regular,
   InstrumentSans_500Medium,
@@ -37,13 +38,18 @@ export default function RootLayout() {
   if (!fontsLoaded && !fontError) return null;
 
   return (
-    <Stack
-      screenOptions={{ headerShown: false, contentStyle: { backgroundColor: "#0D0D0D" } }}
-    >
-      <Stack.Screen
-        name="(dashboard)/calendar"
-        options={{ animation: "slide_from_bottom" }}
-      />
-    </Stack>
+    <OnboardingProvider>
+      <Stack
+        screenOptions={{
+          headerShown: false,
+          contentStyle: { backgroundColor: "#0D0D0D" },
+        }}
+      >
+        <Stack.Screen
+          name="(dashboard)/calendar"
+          options={{ animation: "slide_from_bottom" }}
+        />
+      </Stack>
+    </OnboardingProvider>
   );
 }
