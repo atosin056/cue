@@ -1,4 +1,4 @@
-import { Href, useRouter } from "expo-router";
+import { useRouter } from "expo-router";
 import { Plus } from "lucide-react-native";
 import { Pressable, StyleProp, StyleSheet, Text, View, ViewStyle } from "react-native";
 import Svg, { Path } from "react-native-svg";
@@ -9,8 +9,7 @@ type Props = {
   closeWithin?: number; // how near counts as "on the verge"
   style?: StyleProp<ViewStyle>;
 };
-
-const ADD_ROUTE: Href | null = null; // set your route here
+// set your route here
 
 const STATES = {
   reached: {
@@ -74,7 +73,12 @@ export default function TargetStatus({ gpa, target, closeWithin = 0.25, style }:
       <Text style={styles.text}>{text}</Text>
       <Pressable
         style={styles.addButton}
-        onPress={() => ADD_ROUTE && router.push(ADD_ROUTE)}
+        onPress={() =>
+          router.push({
+            pathname: "/edit-goal",
+            params: { target: String(target ?? "") },
+          })
+        }
         accessibilityRole="button"
         accessibilityLabel="Add"
       >

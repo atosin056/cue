@@ -4,6 +4,7 @@ import FilterBar from "@/components/FilterBar";
 import GpaRing from "@/components/GpaRing";
 import { sampleTimetable } from "@/components/sampleTimetable";
 import TargetStatus from "@/components/TargetStatus";
+import { useOnboarding } from "@/context/OnboardingContext";
 import { useRouter } from "expo-router";
 import { Bell, Search } from "lucide-react-native";
 import { useState } from "react";
@@ -11,6 +12,8 @@ import { Pressable, ScrollView, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function Home() {
+  const { data } = useOnboarding();
+  const target = data.gpaGoal ? Number(data.gpaGoal) : 4.8;
   const router = useRouter();
   const [filters, setFilters] = useState([
     { id: "this-week", label: "This Week", removable: false }, // no X
@@ -117,7 +120,7 @@ export default function Home() {
 
             <TargetStatus
               gpa={4.75}
-              target={4.8}
+              target={target}
               style={{ marginTop: 10, paddingLeft: 20 }}
             />
           </View>
